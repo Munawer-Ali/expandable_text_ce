@@ -1,7 +1,14 @@
-name: expandable_text
-description: Widget that only shows the first lines of a text and adds a link to expand the full text.
-version: 2.3.0
-repository: https://github.com/fweinaug/expandable_text
+name: expandable_text_ce
+description: >-
+  Maintained fork of expandable_text. Shows the first lines of a long text with a 'show more' / 'show less' link, plus tappable links, hashtags and mentions. Fixes the expanded parameter being ignored after the first build.
+version: 2.4.0
+repository: https://github.com/Munawer-Ali/expandable_text_ce
+issue_tracker: https://github.com/Munawer-Ali/expandable_text_ce/issues
+topics:
+  - text
+  - expandable
+  - read-more
+  - widget
 
 environment:
   sdk: '>=3.2.0 <4.0.0'

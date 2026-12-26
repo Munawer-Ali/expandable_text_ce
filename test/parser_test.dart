@@ -1,4 +1,4 @@
-import 'package:expandable_text/text_parser.dart';
+import 'package:expandable_text_ce/text_parser.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

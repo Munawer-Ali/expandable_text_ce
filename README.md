@@ -1,7 +1,16 @@
-![Build](https://github.com/fweinaug/expandable_text/workflows/Build/badge.svg)
-[![pub package](https://img.shields.io/pub/v/expandable_text.svg)](https://pub.dev/packages/expandable_text)
-[![codecov](https://codecov.io/gh/fweinaug/expandable_text/branch/master/graph/badge.svg?token=OU6GQ6YSQL)](https://codecov.io/gh/fweinaug/expandable_text)
-[![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/fweinaug/expandable_text/blob/master/LICENSE)
+# expandable_text_ce
+
+[![pub package](https://img.shields.io/pub/v/expandable_text_ce.svg)](https://pub.dev/packages/expandable_text_ce)
+
+A maintained fork of [expandable_text](https://pub.dev/packages/expandable_text) by Florian Weinaug. The last expandable_text release is from April 2022. Same API.
+
+**Switching from expandable_text:** change the dependency to `expandable_text_ce: ^2.4.0` and imports to `package:expandable_text_ce/expandable_text.dart`. Nothing else changes.
+
+**What's fixed in this fork**
+- Changing `expanded` from the parent now opens or closes the text (it was only read once), so you can collapse it from code
+- `textScaler` support (`textScaleFactor` still works but is deprecated, like in Flutter)
+- The measuring `TextPainter` is disposed after every layout (it leaked before)
+- Dart 3, and the test suite runs again on Flutter 3.19+
 
 This Flutter package includes the widget `ExpandableText` which you can use to initially only show a
 defined number of lines of a probably long text. The widget appends a configurable text link which
@@ -15,13 +24,13 @@ Add this to your package's pubspec.yaml file:
 
 ```
 dependencies:
-  expandable_text: 2.3.0
+  expandable_text_ce: ^2.4.0
 ```
 
 Next, import the package into your dart code:
 
 ```dart
-import 'package:expandable_text/expandable_text.dart';
+import 'package:expandable_text_ce/expandable_text.dart';
 ```
 
 ### Usage
@@ -101,3 +110,18 @@ If your problem or idea is not addressed yet, [please open a new issue](https://
 
 Code copyright 2020–2022 Florian Weinaug.
 Code released under the [MIT license](https://github.com/fweinaug/expandable_text/blob/master/LICENSE).
+
+
+## FAQ
+
+**Is expandable_text still maintained?**
+The last expandable_text release was 2.3.0 in April 2022. `expandable_text_ce` keeps the same API and fixes the issues below.
+
+**How do I collapse an ExpandableText from code?**
+Keep a `bool` in your state and pass it as `expanded`. In `expandable_text` changing it after the first build did nothing; in `expandable_text_ce` the widget follows it. Use `onExpandedChanged` to keep your `bool` in sync when the user taps the link.
+
+**`tester.tap(find.byType(ExpandableText))` doesn't tap the link in my widget tests.**
+Since Flutter 3.19 a tap only reaches a text link when it lands on the link's own letters, and the center of the widget is usually plain text. Tap the link text itself: `await tester.tapOnText(find.textRange.ofSubstring('show more'));`
+
+**Where do I report bugs?**
+On the [issue tracker](https://github.com/Munawer-Ali/expandable_text_ce/issues).

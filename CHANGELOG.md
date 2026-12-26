@@ -1,3 +1,13 @@
+## 2.4.0
+
+First release as `expandable_text_ce`, a maintained fork of `expandable_text` 2.3.0.
+
+- Changing `expanded` after the first build now expands or collapses the text (#35)
+- New `textScaler` parameter; `textScaleFactor` is deprecated
+- Dispose the `TextPainter` used for measuring
+- Requires Dart 3.2 / Flutter 3.16
+- Tests tap the link text itself (Flutter 3.19+ hit testing, #41)
+
 ## 2.3.0
 
 - New callback to handle link taps (`onLinkTap`)
