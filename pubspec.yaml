@@ -1,6 +1,6 @@
 name: expandable_text_ce
 description: >-
-  Maintained fork of expandable_text. Shows the first lines of a long text with a 'show more' / 'show less' link, plus tappable links, hashtags and mentions. Fixes the expanded parameter being ignored after the first build.
+  Maintained fork of expandable_text. Long text with a show more / show less link, plus tappable links, hashtags and mentions. Dart 3 ready.
 version: 2.4.0
 repository: https://github.com/Munawer-Ali/expandable_text_ce
 issue_tracker: https://github.com/Munawer-Ali/expandable_text_ce/issues

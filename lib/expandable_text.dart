@@ -45,12 +45,25 @@ class ExpandableText extends StatefulWidget {
   })  : assert(maxLines > 0),
         super(key: key);
 
+  /// The full text.
   final String text;
+
+  /// Link text shown while collapsed, for example "show more".
   final String expandText;
+
+  /// Link text shown while expanded. If null, the text can't be collapsed again.
   final String? collapseText;
+
+  /// Whether the text is expanded. Changing it expands or collapses the text.
   final bool expanded;
+
+  /// Called when the user expands or collapses the text.
   final ValueChanged<bool>? onExpandedChanged;
+
+  /// Replaces the default expand/collapse behavior of the link.
   final VoidCallback? onLinkTap;
+
+  /// Color of the link.
   final Color? linkColor;
   final bool linkEllipsis;
   final TextStyle? linkStyle;
@@ -58,13 +71,21 @@ class ExpandableText extends StatefulWidget {
   final TextStyle? prefixStyle;
   final VoidCallback? onPrefixTap;
   final TextStyle? urlStyle;
+
+  /// Called with the URL when a link in the text is tapped. Enables link detection.
   final StringCallback? onUrlTap;
   final TextStyle? hashtagStyle;
+
+  /// Called with the hashtag (without #) when tapped. Enables hashtag detection.
   final StringCallback? onHashtagTap;
   final TextStyle? mentionStyle;
+
+  /// Called with the name (without @) when tapped. Enables mention detection.
   final StringCallback? onMentionTap;
   final bool expandOnTextTap;
   final bool collapseOnTextTap;
+
+  /// Style of the text.
   final TextStyle? style;
   final TextDirection? textDirection;
   final TextAlign? textAlign;
@@ -73,7 +94,11 @@ class ExpandableText extends StatefulWidget {
 
   /// How to scale the text. Defaults to the [MediaQuery] text scaler.
   final TextScaler? textScaler;
+
+  /// Number of lines shown while collapsed.
   final int maxLines;
+
+  /// Whether to animate the size change.
   final bool animation;
   final Duration? animationDuration;
   final Curve? animationCurve;
