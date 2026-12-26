@@ -35,7 +35,8 @@ class ExpandableText extends StatefulWidget {
     this.style,
     this.textDirection,
     this.textAlign,
-    this.textScaleFactor,
+    @Deprecated('Use textScaler instead.') this.textScaleFactor,
+    this.textScaler,
     this.maxLines = 2,
     this.animation = false,
     this.animationDuration,
@@ -67,7 +68,11 @@ class ExpandableText extends StatefulWidget {
   final TextStyle? style;
   final TextDirection? textDirection;
   final TextAlign? textAlign;
+  @Deprecated('Use textScaler instead.')
   final double? textScaleFactor;
+
+  /// How to scale the text. Defaults to the [MediaQuery] text scaler.
+  final TextScaler? textScaler;
   final int maxLines;
   final bool animation;
   final Duration? animationDuration;
@@ -101,6 +106,10 @@ class ExpandableTextState extends State<ExpandableText>
   @override
   void didUpdateWidget(ExpandableText oldWidget) {
     super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.expanded != widget.expanded) {
+      _expanded = widget.expanded;
+    }
 
     if (oldWidget.text != widget.text ||
         oldWidget.onUrlTap != widget.onUrlTap ||
@@ -208,15 +217,19 @@ class ExpandableTextState extends State<ExpandableText>
             widget.textAlign ?? defaultTextStyle.textAlign ?? TextAlign.start;
         final textDirection =
             widget.textDirection ?? Directionality.of(context);
-        final textScaleFactor =
-            widget.textScaleFactor ?? MediaQuery.textScaleFactorOf(context);
+        // ignore: deprecated_member_use_from_same_package
+        final textScaleFactor = widget.textScaleFactor;
+        final textScaler = widget.textScaler ??
+            (textScaleFactor != null
+                ? TextScaler.linear(textScaleFactor)
+                : MediaQuery.textScalerOf(context));
         final locale = Localizations.maybeLocaleOf(context);
 
         TextPainter textPainter = TextPainter(
           text: link,
           textAlign: textAlign,
           textDirection: textDirection,
-          textScaleFactor: textScaleFactor,
+          textScaler: textScaler,
           maxLines: widget.maxLines,
           locale: locale,
         );
@@ -270,13 +283,14 @@ class ExpandableTextState extends State<ExpandableText>
         } else {
           textSpan = content;
         }
+        textPainter.dispose();
 
         final richText = RichText(
           text: textSpan,
           softWrap: true,
           textDirection: textDirection,
           textAlign: textAlign,
-          textScaleFactor: textScaleFactor,
+          textScaler: textScaler,
           overflow: TextOverflow.clip,
         );
 

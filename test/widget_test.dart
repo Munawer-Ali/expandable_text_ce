@@ -11,7 +11,7 @@ const PREFIX = 'Prefix text';
 
 void main() {
   testWidgets('Collapsed widget shows truncated text with ellipsis', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -23,7 +23,7 @@ void main() {
   });
 
   testWidgets('Collapsed widget shows truncated segment with ellipsis', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -35,7 +35,7 @@ void main() {
   });
 
   testWidgets('Expanded widget shows full text', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -47,7 +47,7 @@ void main() {
   });
 
   testWidgets('Non-expandable widget shows no link', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(LARGE_SCREEN);
 
     await tester.pumpWidget(
@@ -60,7 +60,7 @@ void main() {
   });
 
   testWidgets('Collapsed widget shows link with expand text', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -73,7 +73,7 @@ void main() {
   });
 
   testWidgets('Expanded widget shows link with collapse text', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -86,7 +86,7 @@ void main() {
   });
 
   testWidgets('Expanded widget hides link when collapse text is null', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -99,7 +99,7 @@ void main() {
   });
 
   testWidgets('Ellipsis has the link color if linkEllipsis is true', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -112,7 +112,7 @@ void main() {
   });
 
   testWidgets('Ellipsis has NOT the link color if linkEllipsis is false', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -125,7 +125,7 @@ void main() {
   });
 
   testWidgets('Link has the link style applied', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -137,7 +137,7 @@ void main() {
   });
 
   testWidgets('Link has always the link color applied', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -149,7 +149,7 @@ void main() {
   });
 
   testWidgets('Prefix is visible when the widget is collapsed', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -161,7 +161,7 @@ void main() {
   });
 
   testWidgets('Prefix is visible when the widget is expanded', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -173,7 +173,7 @@ void main() {
   });
 
   testWidgets('Prefix has the prefix style applied', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -185,7 +185,7 @@ void main() {
   });
 
   testWidgets('Collapsed text is NOT expandable by tap', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -196,7 +196,7 @@ void main() {
   });
 
   testWidgets('Collapsed text is expandable by tap if expandOnTextTap is true', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -207,7 +207,7 @@ void main() {
   });
 
   testWidgets('Expanded text is NOT collapsable by tap', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -218,7 +218,7 @@ void main() {
   });
 
   testWidgets('Expanded text is collapsable by tap if collapseOnTextTap is true', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -229,7 +229,7 @@ void main() {
   });
 
   testWidgets('Hashtag in the text is tappable if enabled', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -240,7 +240,7 @@ void main() {
   });
 
   testWidgets('Mention in the text is tappable if enabled', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -251,7 +251,7 @@ void main() {
   });
 
   testWidgets('Link in the text is tappable if enabled', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -262,7 +262,7 @@ void main() {
   });
 
   testWidgets('Tap on link expands the widget', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     await tester.pumpWidget(
@@ -276,7 +276,7 @@ void main() {
   });
 
   testWidgets('Tap on link calls onExpandedChanged', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     var expanded = false;
@@ -291,7 +291,7 @@ void main() {
   });
 
   testWidgets('Tap on hashtag calls onHashtagTap', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(LARGE_SCREEN);
 
     var called = false;
@@ -311,7 +311,7 @@ void main() {
   });
 
   testWidgets('Tap on mention calls onMentionTap', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(LARGE_SCREEN);
 
     var called = false;
@@ -331,7 +331,7 @@ void main() {
   });
 
   testWidgets('Tap on url calls onUrlTap', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(LARGE_SCREEN);
 
     var called = false;
@@ -351,7 +351,7 @@ void main() {
   });
 
   testWidgets('Tap on prefix calls onPrefixTap', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(LARGE_SCREEN);
 
     var called = false;
@@ -366,7 +366,7 @@ void main() {
   });
 
   testWidgets('Tap on link calls onLinkTap', (WidgetTester tester) async {
-    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized() as TestWidgetsFlutterBinding;
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
     await binding.setSurfaceSize(SMALL_SCREEN);
 
     var called = false;
@@ -378,5 +378,34 @@ void main() {
     await tester.tapOnText(find.textRange.ofSubstring('more'));
 
     expect(called, true);
+  });
+
+  testWidgets('Changing expanded from the parent expands and collapses', (WidgetTester tester) async {
+    final TestWidgetsFlutterBinding binding = TestWidgetsFlutterBinding.ensureInitialized();
+    await binding.setSurfaceSize(SMALL_SCREEN);
+
+    Widget build(bool expanded) => MaterialApp(home: ExpandableText(TEXT, expandText: 'more', collapseText: 'less', expanded: expanded));
+
+    await tester.pumpWidget(build(false));
+    expect(findTextSpanByText('more'), findsOneWidget);
+
+    await tester.pumpWidget(build(true));
+    expect(findTextSpanByText('less'), findsOneWidget);
+
+    await tester.pumpWidget(build(false));
+    expect(findTextSpanByText('more'), findsOneWidget);
+  });
+
+  testWidgets('Uses the textScaler from MediaQuery', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: ExpandableText(TEXT, expandText: 'more'),
+        ),
+      ),
+    );
+    final richText = tester.widget<RichText>(find.byType(RichText));
+    expect(richText.textScaler, const TextScaler.linear(2));
   });
 }
