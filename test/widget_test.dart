@@ -269,7 +269,7 @@ void main() {
       MaterialApp(home: ExpandableText(TEXT, expandText: 'more', collapseText: 'less', expanded: false)),
     );
 
-    await tester.tap(findTextSpanByText('more'));
+    await tester.tapOnText(find.textRange.ofSubstring('more'));
     await tester.pumpAndSettle();
 
     expect(findTextSpanByText('less'), findsOneWidget);
@@ -285,7 +285,7 @@ void main() {
       MaterialApp(home: ExpandableText(TEXT, expandText: 'more', collapseText: 'less', expanded: false, onExpandedChanged: (value) => expanded = value)),
     );
 
-    await tester.tap(findTextSpanByText('more'));
+    await tester.tapOnText(find.textRange.ofSubstring('more'));
 
     expect(expanded, true);
   });
@@ -304,7 +304,7 @@ void main() {
       })),
     );
 
-    await tester.tap(findTextSpanByText('#test'));
+    await tester.tapOnText(find.textRange.ofSubstring('#test'));
 
     expect(called, true);
     expect(hashtag, 'test');
@@ -324,7 +324,7 @@ void main() {
       })),
     );
 
-    await tester.tap(findTextSpanByText('@test'));
+    await tester.tapOnText(find.textRange.ofSubstring('@test'));
 
     expect(called, true);
     expect(mention, 'test');
@@ -344,7 +344,7 @@ void main() {
       })),
     );
 
-    await tester.tap(findTextSpanByText('https://flutter.dev'));
+    await tester.tapOnText(find.textRange.ofSubstring('https://flutter.dev'));
 
     expect(called, true);
     expect(url, 'https://flutter.dev');
@@ -360,7 +360,7 @@ void main() {
       MaterialApp(home: ExpandableText('', prefixText: 'prefix', expandText: 'more', onPrefixTap: () => called = true)),
     );
 
-    await tester.tap(findTextSpanByText('prefix'));
+    await tester.tapOnText(find.textRange.ofSubstring('prefix'));
 
     expect(called, true);
   });
@@ -375,7 +375,7 @@ void main() {
       MaterialApp(home: ExpandableText(TEXT, expandText: 'more', collapseText: 'less', expanded: false, onLinkTap: () => called = true)),
     );
 
-    await tester.tap(findTextSpanByText('more'));
+    await tester.tapOnText(find.textRange.ofSubstring('more'));
 
     expect(called, true);
   });
