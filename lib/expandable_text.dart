@@ -199,7 +199,7 @@ class ExpandableTextState extends State<ExpandableText>
             style: widget.linkEllipsis ? linkTextStyle : effectiveTextStyle,
             recognizer: widget.linkEllipsis ? _linkTapGestureRecognizer : null,
           ),
-        if (linkText.length > 0)
+        if (linkText.isNotEmpty)
           TextSpan(
             style: effectiveTextStyle,
             children: <TextSpan>[
