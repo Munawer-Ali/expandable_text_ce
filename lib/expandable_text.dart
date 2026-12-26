@@ -317,6 +317,9 @@ class ExpandableTextState extends State<ExpandableText>
           textAlign: textAlign,
           textScaler: textScaler,
           overflow: TextOverflow.clip,
+          selectionRegistrar: SelectionContainer.maybeOf(context),
+          selectionColor: DefaultSelectionStyle.of(context).selectionColor ??
+              DefaultSelectionStyle.defaultColor,
         );
 
         if (widget.animation) {

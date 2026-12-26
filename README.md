@@ -8,6 +8,7 @@ A maintained fork of [expandable_text](https://pub.dev/packages/expandable_text)
 
 **What's fixed in this fork**
 - Changing `expanded` from the parent now opens or closes the text (it was only read once), so you can collapse it from code
+- Selectable text: wrap it (or your page) in a `SelectionArea` (#20, #25)
 - `textScaler` support (`textScaleFactor` still works but is deprecated, like in Flutter)
 - The measuring `TextPainter` is disposed after every layout (it leaked before)
 - Dart 3, and the test suite runs again on Flutter 3.19+
@@ -122,6 +123,9 @@ Keep a `bool` in your state and pass it as `expanded`. In `expandable_text` chan
 
 **`tester.tap(find.byType(ExpandableText))` doesn't tap the link in my widget tests.**
 Since Flutter 3.19 a tap only reaches a text link when it lands on the link's own letters, and the center of the widget is usually plain text. Tap the link text itself: `await tester.tapOnText(find.textRange.ofSubstring('show more'));`
+
+**How do I make ExpandableText selectable?**
+Wrap it, or the whole page, in Flutter's `SelectionArea`. `expandable_text_ce` registers with it like a normal `Text`; `expandable_text` ignored it.
 
 **Where do I report bugs?**
 On the [issue tracker](https://github.com/Munawer-Ali/expandable_text_ce/issues).

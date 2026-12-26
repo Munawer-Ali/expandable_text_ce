@@ -3,6 +3,7 @@
 First release as `expandable_text_ce`, a maintained fork of `expandable_text` 2.3.0.
 
 - Changing `expanded` after the first build now expands or collapses the text (#35)
+- Text is selectable inside a `SelectionArea` (#20, #25)
 - New `textScaler` parameter; `textScaleFactor` is deprecated
 - Dispose the `TextPainter` used for measuring
 - Requires Dart 3.2 / Flutter 3.16

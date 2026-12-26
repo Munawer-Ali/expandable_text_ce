@@ -408,4 +408,12 @@ void main() {
     final richText = tester.widget<RichText>(find.byType(RichText));
     expect(richText.textScaler, const TextScaler.linear(2));
   });
+
+  testWidgets('Text can be selected inside a SelectionArea', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(home: SelectionArea(child: ExpandableText(TEXT, expandText: 'more'))),
+    );
+    final richText = tester.widget<RichText>(find.byType(RichText));
+    expect(richText.selectionRegistrar, isNotNull);
+  });
 }
