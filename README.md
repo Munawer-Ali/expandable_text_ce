@@ -4,7 +4,7 @@
 
 A maintained fork of [expandable_text](https://pub.dev/packages/expandable_text) by Florian Weinaug. The last expandable_text release is from April 2022. Same API.
 
-**Switching from expandable_text:** change the dependency to `expandable_text_ce: ^2.4.0` and imports to `package:expandable_text_ce/expandable_text.dart`. Nothing else changes.
+**Switching from expandable_text:** change the dependency to `expandable_text_ce: ^2.4.2` and imports to `package:expandable_text_ce/expandable_text.dart`. Nothing else changes.
 
 **What's fixed in this fork**
 - Changing `expanded` from the parent now opens or closes the text (it was only read once), so you can collapse it from code
@@ -19,13 +19,15 @@ lets the user expand the full text, or collapse it again.
 
 ![Example with maxLines=1](https://user-images.githubusercontent.com/17765766/118534275-531f7c00-b749-11eb-90e9-e6eb36808eec.gif)
 
+<img src="https://raw.githubusercontent.com/Munawer-Ali/expandable_text_ce/master/screenshots/expandable_text.png" width="360" alt="ExpandableText collapsed with "show more" and expanded" />
+
 ## Getting started
 
 Add this to your package's pubspec.yaml file:
 
 ```
 dependencies:
-  expandable_text_ce: ^2.4.0
+  expandable_text_ce: ^2.4.2
 ```
 
 Next, import the package into your dart code:
