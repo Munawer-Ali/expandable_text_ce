@@ -3,6 +3,7 @@ library expandable_text;
 import 'dart:math';
 
 import 'package:flutter/gestures.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import './text_parser.dart';

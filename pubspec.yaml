@@ -1,7 +1,7 @@
 name: expandable_text_ce
 description: >-
   Maintained fork of expandable_text. Long text with a show more / show less link, plus tappable links, hashtags and mentions. Dart 3 ready.
-version: 2.4.0
+version: 2.4.1
 repository: https://github.com/Munawer-Ali/expandable_text_ce
 issue_tracker: https://github.com/Munawer-Ali/expandable_text_ce/issues
 topics:
