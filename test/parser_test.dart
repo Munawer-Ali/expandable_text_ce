@@ -11,9 +11,7 @@ void main() {
   test('Parse simple text', () {
     final segments = parseText('text without hashtags and mentions');
 
-    expect(segments, [
-      TextSegment('text without hashtags and mentions')
-    ]);
+    expect(segments, [TextSegment('text without hashtags and mentions')]);
   });
 
   test('Parse hashtag', () {
@@ -36,9 +34,7 @@ void main() {
   test('Parse mention', () {
     final segments = parseText('@mention');
 
-    expect(segments, [
-      TextSegment('@mention', 'mention', false, true, false)
-    ]);
+    expect(segments, [TextSegment('@mention', 'mention', false, true, false)]);
   });
 
   test('Parse text with a mention', () {
@@ -51,22 +47,28 @@ void main() {
   });
 
   test('Parse urls', () {
-    final segments = parseText('https://flutter.dev flutter.dev http://flutter.dev/docs/get-started flutter.dev/docs/get-started en.wikipedia.org/wiki/Flutter_(software) amazon.co.uk amazon.co.uk/s?k=flutter');
+    final segments = parseText(
+        'https://flutter.dev flutter.dev http://flutter.dev/docs/get-started flutter.dev/docs/get-started en.wikipedia.org/wiki/Flutter_(software) amazon.co.uk amazon.co.uk/s?k=flutter');
 
     expect(segments, [
-      TextSegment('https://flutter.dev', 'https://flutter.dev', false, false, true),
+      TextSegment(
+          'https://flutter.dev', 'https://flutter.dev', false, false, true),
       TextSegment(' '),
       TextSegment('flutter.dev', 'flutter.dev', false, false, true),
       TextSegment(' '),
-      TextSegment('http://flutter.dev/docs/get-started', 'http://flutter.dev/docs/get-started', false, false, true),
+      TextSegment('http://flutter.dev/docs/get-started',
+          'http://flutter.dev/docs/get-started', false, false, true),
       TextSegment(' '),
-      TextSegment('flutter.dev/docs/get-started', 'flutter.dev/docs/get-started', false, false, true),
+      TextSegment('flutter.dev/docs/get-started',
+          'flutter.dev/docs/get-started', false, false, true),
       TextSegment(' '),
-      TextSegment('en.wikipedia.org/wiki/Flutter_(software)', 'en.wikipedia.org/wiki/Flutter_(software)', false, false, true),
+      TextSegment('en.wikipedia.org/wiki/Flutter_(software)',
+          'en.wikipedia.org/wiki/Flutter_(software)', false, false, true),
       TextSegment(' '),
       TextSegment('amazon.co.uk', 'amazon.co.uk', false, false, true),
       TextSegment(' '),
-      TextSegment('amazon.co.uk/s?k=flutter', 'amazon.co.uk/s?k=flutter', false, false, true),
+      TextSegment('amazon.co.uk/s?k=flutter', 'amazon.co.uk/s?k=flutter', false,
+          false, true),
     ]);
   });
 
@@ -75,12 +77,14 @@ void main() {
 
     expect(segments, [
       TextSegment('text with url... '),
-      TextSegment('https://flutter.dev', 'https://flutter.dev', false, false, true),
+      TextSegment(
+          'https://flutter.dev', 'https://flutter.dev', false, false, true),
     ]);
   });
 
   test('Parse text with mentions, hashtags and links', () {
-    final segments = parseText('text with a #hashtag and a @mention. https://flutter.dev #works');
+    final segments = parseText(
+        'text with a #hashtag and a @mention. https://flutter.dev #works');
 
     expect(segments, [
       TextSegment('text with a '),
@@ -88,7 +92,8 @@ void main() {
       TextSegment(' and a '),
       TextSegment('@mention', 'mention', false, true, false),
       TextSegment('. '),
-      TextSegment('https://flutter.dev', 'https://flutter.dev', false, false, true),
+      TextSegment(
+          'https://flutter.dev', 'https://flutter.dev', false, false, true),
       TextSegment(' '),
       TextSegment('#works', 'works', true, false, false),
     ]);

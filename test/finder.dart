@@ -3,22 +3,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Finder findTextSpan(bool Function(TextSpan) predicate) {
-  return find.byWidgetPredicate((widget) => _isRichTextWithTextSpan(widget, predicate));
+  return find.byWidgetPredicate(
+      (widget) => _isRichTextWithTextSpan(widget, predicate));
 }
 
 Finder findTextSpanByText(String text) {
-  return find.byWidgetPredicate((widget) => _isRichTextWithTextSpan(widget, (span) => _hasText(span, text)));
+  return find.byWidgetPredicate((widget) =>
+      _isRichTextWithTextSpan(widget, (span) => _hasText(span, text)));
 }
 
 Finder findTextSpanByTextAndColor(String text, Color color) {
-  return find.byWidgetPredicate((widget) => _isRichTextWithTextSpan(widget, (span) => _hasText(span, text) && _hasColor(span, color)));
+  return find.byWidgetPredicate((widget) => _isRichTextWithTextSpan(
+      widget, (span) => _hasText(span, text) && _hasColor(span, color)));
 }
 
 Finder findTextSpanWithTapGestureRecognizerAndStartingWith(String text) {
-  return find.byWidgetPredicate((widget) => _isRichTextWithTextSpan(widget, (span) => _startsWithText(span, text) && span.recognizer is TapGestureRecognizer));
+  return find.byWidgetPredicate((widget) => _isRichTextWithTextSpan(
+      widget,
+      (span) =>
+          _startsWithText(span, text) &&
+          span.recognizer is TapGestureRecognizer));
 }
 
-bool _startsWithText(TextSpan span, String text) => span.text != null && span.text!.isNotEmpty && text.startsWith(span.text!);
+bool _startsWithText(TextSpan span, String text) =>
+    span.text != null && span.text!.isNotEmpty && text.startsWith(span.text!);
 bool _hasText(TextSpan span, String text) => span.toPlainText().trim() == text;
 bool _hasColor(TextSpan span, Color color) => span.style?.color == color;
 
